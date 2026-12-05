@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ünnepeltjeink</title>
+<style>
+  :root {
+    --bg: #eef4fb;
+    --card: #ffffff;
+    --ink: #1f3352;
+    --muted: #6b7f99;
+    --accent: #4f79b7;
+    --accent-soft: #e1ebf7;
+    --green: #2b7ea1;
+    --green-soft: #dff1f8;
+    --line: #dbe6f2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; }
+  header { text-align: center; margin-bottom: 18px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 18px 18px; box-shadow: 0 2px 10px rgba(40,80,140,.06); }
+  #logo { display: block; max-width: 140px; max-height: 140px; margin: 0 auto 12px; }
+  .szekcio-cim { text-align: center; margin: 30px 0 16px; font-size: 1.8rem; }
+  #mai-datum { font-size: 1.15rem; }
+  header h1 { margin: 0; font-size: 2rem; letter-spacing: .5px; }
+  #mai-datum { color: var(--muted); font-style: italic; margin-top: 4px; }
+
+  .kartya {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(40,80,140,.06);
+  }
+  .kartya h2 {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+    font-family: system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+
+  /* Kiemelt személy */
+  .kiemelt { text-align: center; background: var(--accent-soft); border-color: #c9daf0; }
+  .kiemelt h2 { color: var(--accent); text-transform: none; letter-spacing: 0; font-family: Georgia, serif; font-style: italic; font-size: 1.15rem; font-weight: normal; }
+  #kiemelt-nev { font-size: 2.2rem; margin: 6px 0 4px; font-weight: bold; }
+  #kiemelt-info { color: var(--muted); }
+  #kiemelt-info:empty { display: none; }
+  button {
+    margin-top: 14px;
+    font: 600 .95rem system-ui, sans-serif;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 20px;
+    cursor: pointer;
+  }
+  button:hover { filter: brightness(1.08); }
+  .pop { animation: pop .45s ease; }
+  @keyframes pop { 0% { transform: scale(.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 9px 0; border-bottom: 1px solid var(--line);
+  }
+  li:last-child { border-bottom: none; }
+  .cimke {
+    font: 600 .78rem system-ui, sans-serif;
+    padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .cimke.nevnap { background: var(--green-soft); color: var(--green); }
+  .cimke.szulinap { background: var(--accent-soft); color: var(--accent); }
+  .ures { color: var(--muted); font-style: italic; }
+  .datum-kicsi { color: var(--muted); font: .85rem system-ui, sans-serif; }
+
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  th { font: 600 .8rem system-ui, sans-serif; color: var(--muted); text-transform: uppercase; }
+  tr.ma td { background: #e8f0fb; font-weight: bold; }
+
+  footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 30px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img id="logo" src="logo.png" alt="Marianum logó" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://www.marianum.hu/wp-content/uploads/2023/08/marianum_logo_rgb.jpg';}else{this.style.display='none';}">
+    <div id="mai-datum"></div>
+  </header>
+
+  <section class="kartya kiemelt">
+    <h2>A mai napon különösen is gondolunk rá, imádkozunk érte</h2>
+    <div id="kiemelt-nev"></div>
+    <div id="kiemelt-info"></div>
+    <button id="sorsol">🎲 Új név sorsolása</button>
+  </section>
+
+  <h1 class="szekcio-cim">🎉 Ünnepeltjeink</h1>
+
+  <section class="kartya">
+    <h2>Mai ünnepeltek</h2>
+    <ul id="mai-lista"></ul>
+  </section>
+
+  <section class="kartya">
+    <h2>A következő 14 nap</h2>
+    <ul id="kozelgo-lista"></ul>
+  </section>
+
+
+  <footer>Szeretettel az iskola közösségének 💙</footer>
+</main>
+
+<script>
+/* =========================================================
+   ITT SZERKESZD A MUNKATÁRSAK LISTÁJÁT!
+   Formátum: { nev: "Név", nevnap: "HH-NN", szuletesnap: "HH-NN" }
+   HH = hónap (01–12), NN = nap (01–31). Évszám NEM kell.
+   Ha valamelyik nem ismert, hagyd üresen: ""
+   ========================================================= */
+const munkatarsak = [
+  { nev: "Kovács Anna",      nevnap: "07-26", szuletesnap: "03-14" },
+  { nev: "Szabó Péter",      nevnap: "06-29", szuletesnap: "12-05" },
+  { nev: "Nagy Katalin",     nevnap: "11-25", szuletesnap: "09-02" },
+  { nev: "Tóth László",      nevnap: "06-27", szuletesnap: "01-18" },
+  { nev: "Horváth Éva",      nevnap: "12-24", szuletesnap: "05-30" },
+  { nev: "Varga Gábor",      nevnap: "03-24", szuletesnap: "12-12" },
+  { nev: "Kiss Zsuzsanna",   nevnap: "02-19", szuletesnap: "08-08" },
+  { nev: "Molnár István",    nevnap: "08-20", szuletesnap: "10-23" },
+];
+/* ========================================================= */
+
+const HONAPOK = ["január","február","március","április","május","június",
+                 "július","augusztus","szeptember","október","november","december"];
+const NAPOK = ["vasárnap","hétfő","kedd","szerda","csütörtök","péntek","szombat"];
+
+const ma = new Date();
+ma.setHours(0,0,0,0);
+
+const kulcs = d => String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const szep = hhnn => {
+  if (!hhnn) return "–";
+  const [h, n] = hhnn.split("-").map(Number);
+  return HONAPOK[h-1] + " " + n + ".";
+};
+
+// Mai dátum kiírása
+document.getElementById("mai-datum").textContent =
+  ma.getFullYear() + ". " + HONAPOK[ma.getMonth()] + " " + ma.getDate() + "., " + NAPOK[ma.getDay()];
+
+// Ünnepek egy adott napon
+function unnepekNapon(d) {
+  const k = kulcs(d), eredmeny = [];
+  munkatarsak.forEach(m => {
+    if (m.nevnap === k) eredmeny.push({ nev: m.nev, tipus: "nevnap" });
+    if (m.szuletesnap === k) eredmeny.push({ nev: m.nev, tipus: "szulinap" });
+  });
+  return eredmeny;
+}
+
+function cimke(tipus) {
+  return tipus === "nevnap"
+    ? '<span class="cimke nevnap">🌸 Névnap</span>'
+    : '<span class="cimke szulinap">🎂 Születésnap</span>';
+}
+
+// Mai ünnepeltek
+const maiUnnepek = unnepekNapon(ma);
+document.getElementById("mai-lista").innerHTML = maiUnnepek.length
+  ? maiUnnepek.map(u => `<li><span>${u.nev}</span>${cimke(u.tipus)}</li>`).join("")
+  : '<li class="ures">Ma nincs ünnepelt munkatárs.</li>';
+
+// Következő 14 nap
+const kozelgo = [];
+for (let i = 1; i <= 14; i++) {
+  const d = new Date(ma); d.setDate(ma.getDate() + i);
+  unnepekNapon(d).forEach(u => kozelgo.push({ ...u, d }));
+}
+document.getElementById("kozelgo-lista").innerHTML = kozelgo.length
+  ? kozelgo.map(u => `<li><span>${u.nev}<br><span class="datum-kicsi">${HONAPOK[u.d.getMonth()]} ${u.d.getDate()}., ${NAPOK[u.d.getDay()]}</span></span>${cimke(u.tipus)}</li>`).join("")
+  : '<li class="ures">A következő két hétben nincs ünnepelt.</li>';
+
+const maKulcs = kulcs(ma);
+
+// "Napi kiemelt" – a dátumból számolt, így aznap mindenkinél ugyanaz a név jelenik meg
+function napiIndex() {
+  const s = ma.getFullYear() + "-" + kulcs(ma);
+  let h = 0;
+  for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h % munkatarsak.length;
+}
+
+function kiemel(m, napi) {
+  const nevEl = document.getElementById("kiemelt-nev");
+  nevEl.textContent = m.nev;
+  nevEl.classList.remove("pop"); void nevEl.offsetWidth; nevEl.classList.add("pop");
+  const info = [];
+  if (m.nevnap === maKulcs) info.push("Ma van a névnapja! 🌸");
+  if (m.szuletesnap === maKulcs) info.push("Ma van a születésnapja! 🎂");
+  document.getElementById("kiemelt-info").textContent = info.join(" ");
+}
+
+let aktualis = napiIndex();
+if (munkatarsak.length) kiemel(munkatarsak[aktualis], true);
+
+document.getElementById("sorsol").addEventListener("click", () => {
+  if (munkatarsak.length < 2) return;
+  let uj;
+  do { uj = Math.floor(Math.random() * munkatarsak.length); } while (uj === aktualis);
+  aktualis = uj;
+  kiemel(munkatarsak[aktualis], false);
+});
+</script>
+</body>
+</html>
