@@ -27,6 +27,8 @@
   main { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; }
   header { text-align: center; margin-bottom: 18px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 18px 18px; box-shadow: 0 2px 10px rgba(40,80,140,.06); }
   #logo { display: block; max-width: 140px; max-height: 140px; margin: 0 auto 12px; }
+  .gomb-sor { text-align: center; margin: 8px 0 18px; }
+  button.masodlagos { background: #fff; color: var(--accent); border: 1px solid #c9daf0; }
   .szekcio-cim { text-align: center; margin: 30px 0 16px; font-size: 1.8rem; }
   #mai-datum { font-size: 1.15rem; }
   header h1 { margin: 0; font-size: 2rem; letter-spacing: .5px; }
@@ -106,6 +108,9 @@
     <button id="sorsol">🎲 Új név sorsolása</button>
   </section>
 
+  <div class="gomb-sor"><button id="unnep-gomb" class="masodlagos">🎉 Ünnepeltjeink megjelenítése</button></div>
+
+  <div id="unnepek" hidden>
   <h1 class="szekcio-cim">🎉 Ünnepeltjeink</h1>
 
   <section class="kartya">
@@ -119,7 +124,9 @@
   </section>
 
 
-  <footer>Szeretettel az iskola közösségétől 💙</footer>
+  </div>
+
+  <footer>Szeretettel az iskola közösségének 💙</footer>
 </main>
 
 <script>
@@ -130,14 +137,65 @@
    Ha valamelyik nem ismert, hagyd üresen: ""
    ========================================================= */
 const munkatarsak = [
-  { nev: "Kovács Anna",      nevnap: "07-26", szuletesnap: "03-14" },
-  { nev: "Szabó Péter",      nevnap: "06-29", szuletesnap: "12-05" },
-  { nev: "Nagy Katalin",     nevnap: "11-25", szuletesnap: "09-02" },
-  { nev: "Tóth László",      nevnap: "06-27", szuletesnap: "01-18" },
-  { nev: "Horváth Éva",      nevnap: "12-24", szuletesnap: "05-30" },
-  { nev: "Varga Gábor",      nevnap: "03-24", szuletesnap: "12-12" },
-  { nev: "Kiss Zsuzsanna",   nevnap: "02-19", szuletesnap: "08-08" },
-  { nev: "Molnár István",    nevnap: "08-20", szuletesnap: "10-23" },
+  { nev: "Auer Tamás László", nevnap: "07-03", szuletesnap: "05-22" },
+  { nev: "Baráth Lilla Éva", nevnap: "02-04", szuletesnap: "11-21" },
+  { nev: "Beleznai Ildikó", nevnap: "03-10", szuletesnap: "02-25" },
+  { nev: "Bognár-Földi Eszter", nevnap: "05-22", szuletesnap: "01-11" },
+  { nev: "Cser-Müller Zsófia Margit", nevnap: "09-17", szuletesnap: "04-08" },
+  { nev: "Csonkáné Kiss Mónika", nevnap: "05-04", szuletesnap: "12-22" },
+  { nev: "Czinderi-Kovács Mónika", nevnap: "05-04", szuletesnap: "03-18" },
+  { nev: "Dávid Csilla", nevnap: "04-22", szuletesnap: "12-07" },
+  { nev: "Dornbach Katalin", nevnap: "11-25", szuletesnap: "01-16" },
+  { nev: "Farkas Judit Eleonóra", nevnap: "07-30", szuletesnap: "10-15" },
+  { nev: "Farkas Zsófia", nevnap: "09-17", szuletesnap: "02-20" },
+  { nev: "Feczkó Mária", nevnap: "09-12", szuletesnap: "08-26" },
+  { nev: "Fülöp-Pusztai Pupos Miklós", nevnap: "12-06", szuletesnap: "01-29" },
+  { nev: "Gaálné Juhász Anikó", nevnap: "07-26", szuletesnap: "03-14" },
+  { nev: "György-Jancsik Nóra", nevnap: "07-11", szuletesnap: "07-22" },
+  { nev: "Hajdu Ferenc", nevnap: "12-03", szuletesnap: "07-17" },
+  { nev: "Harkai Istvánné", nevnap: "05-24", szuletesnap: "06-11" },
+  { nev: "Harkai Márton", nevnap: "11-11", szuletesnap: "05-16" },
+  { nev: "Karsai Krisztina", nevnap: "08-05", szuletesnap: "11-07" },
+  { nev: "Kovács Bence", nevnap: "08-23", szuletesnap: "03-11" },
+  { nev: "Kovács Ildikó", nevnap: "03-10", szuletesnap: "06-13" },
+  { nev: "Krasznai Brigitta Melinda", nevnap: "10-11", szuletesnap: "02-17" },
+  { nev: "Kuluncsics Réka Katalin", nevnap: "11-10", szuletesnap: "04-21" },
+  { nev: "Kunsági-Nehlich Zita", nevnap: "04-27", szuletesnap: "05-23" },
+  { nev: "Lantos Viktória", nevnap: "12-23", szuletesnap: "05-04" },
+  { nev: "Laski Linda", nevnap: "02-13", szuletesnap: "09-05" },
+  { nev: "Megyeriné Leszkovszki Katalin", nevnap: "11-25", szuletesnap: "09-23" },
+  { nev: "Nádasyné Poszmik Judit", nevnap: "07-30", szuletesnap: "08-12" },
+  { nev: "Nagy-Kanászné Jávori Mária", nevnap: "09-12", szuletesnap: "06-13" },
+  { nev: "Némethné Annus Krisztina", nevnap: "08-05", szuletesnap: "11-30" },
+  { nev: "Pappné Bakter Veronika", nevnap: "02-04", szuletesnap: "07-25" },
+  { nev: "Pintér Krisztina", nevnap: "08-05", szuletesnap: "06-01" },
+  { nev: "Pozsonyi Mária", nevnap: "09-12", szuletesnap: "05-20" },
+  { nev: "Pusztai-Szép Hajnalka", nevnap: "03-27", szuletesnap: "05-19" },
+  { nev: "Rimóczi Györgyi", nevnap: "05-05", szuletesnap: "04-16" },
+  { nev: "Schnaider Orsolya", nevnap: "10-21", szuletesnap: "08-05" },
+  { nev: "Sebestyén-Országh Lilla", nevnap: "02-16", szuletesnap: "04-24" },
+  { nev: "Speri Krisztina", nevnap: "08-05", szuletesnap: "09-20" },
+  { nev: "Szabó István", nevnap: "12-26", szuletesnap: "05-29" },
+  { nev: "Szabó Katalin", nevnap: "11-25", szuletesnap: "02-03" },
+  { nev: "Szabóné Puzsier Katalin", nevnap: "11-25", szuletesnap: "07-02" },
+  { nev: "Takácsné Tóth Noémi", nevnap: "04-22", szuletesnap: "05-28" },
+  { nev: "Tádics Dániel", nevnap: "07-21", szuletesnap: "12-13" },
+  { nev: "Tóbiásné Gyimesi Anita", nevnap: "06-02", szuletesnap: "01-13" },
+  { nev: "Tóthné Méder Edit", nevnap: "09-16", szuletesnap: "10-11" },
+  { nev: "Tyerjánszkiné Riba Júlia Anna", nevnap: "05-22", szuletesnap: "09-01" },
+  { nev: "Ujvariné Kolev Réka", nevnap: "11-10", szuletesnap: "06-17" },
+  { nev: "Vaillant Noémi", nevnap: "04-22", szuletesnap: "11-16" },
+  { nev: "Végh Eszter", nevnap: "05-24", szuletesnap: "03-08" },
+  { nev: "Zalai László Tamás", nevnap: "06-27", szuletesnap: "09-02" },
+  { nev: "Zsákai Dávid", nevnap: "12-30", szuletesnap: "03-21" },
+  { nev: "Zsók Csilla", nevnap: "04-22", szuletesnap: "08-28" },
+  { nev: "Kolter Krisztina", nevnap: "08-05", szuletesnap: "01-06" },
+  { nev: "Fedinecz Pál", nevnap: "01-25", szuletesnap: "07-02" },
+  { nev: "Kürti-Endresz Dóra", nevnap: "02-06", szuletesnap: "07-01" },
+  { nev: "Ecsedy Endréné", nevnap: "10-27", szuletesnap: "08-02" },
+  { nev: "Horváth Csenge Anna", nevnap: "02-04", szuletesnap: "06-26" },
+  { nev: "Vargáné Ruzsa Mária", nevnap: "09-12", szuletesnap: "12-23" },
+  { nev: "Gyimesi László", nevnap: "06-27", szuletesnap: "02-13" },
 ];
 /* ========================================================= */
 
@@ -193,12 +251,24 @@ document.getElementById("kozelgo-lista").innerHTML = kozelgo.length
 
 const maKulcs = kulcs(ma);
 
-// "Napi kiemelt" – a dátumból számolt, így aznap mindenkinél ugyanaz a név jelenik meg
+// "Napi kiemelt" – minden készülék kap egy saját, véletlen kezdőpontot.
+// Így mindenkinél más név jelenik meg, de egy napon belül ugyanaz marad,
+// és naponta eggyel továbblép: idővel mindenki mindenkiért imádkozik.
+function sajatEltolas() {
+  try {
+    let e = localStorage.getItem("ima-eltolas");
+    if (e === null) {
+      e = String(Math.floor(Math.random() * 100000));
+      localStorage.setItem("ima-eltolas", e);
+    }
+    return Number(e);
+  } catch (err) {
+    return Math.floor(Math.random() * 100000);
+  }
+}
 function napiIndex() {
-  const s = ma.getFullYear() + "-" + kulcs(ma);
-  let h = 0;
-  for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return h % munkatarsak.length;
+  const napSzam = Math.floor(Date.UTC(ma.getFullYear(), ma.getMonth(), ma.getDate()) / 86400000);
+  return (napSzam + sajatEltolas()) % munkatarsak.length;
 }
 
 function kiemel(m, napi) {
@@ -206,8 +276,6 @@ function kiemel(m, napi) {
   nevEl.textContent = m.nev;
   nevEl.classList.remove("pop"); void nevEl.offsetWidth; nevEl.classList.add("pop");
   const info = [];
-  if (m.nevnap === maKulcs) info.push("Ma van a névnapja! 🌸");
-  if (m.szuletesnap === maKulcs) info.push("Ma van a születésnapja! 🎂");
   document.getElementById("kiemelt-info").textContent = info.join(" ");
 }
 
@@ -220,6 +288,13 @@ document.getElementById("sorsol").addEventListener("click", () => {
   do { uj = Math.floor(Math.random() * munkatarsak.length); } while (uj === aktualis);
   aktualis = uj;
   kiemel(munkatarsak[aktualis], false);
+});
+
+document.getElementById("unnep-gomb").addEventListener("click", () => {
+  const d = document.getElementById("unnepek");
+  d.hidden = !d.hidden;
+  document.getElementById("unnep-gomb").textContent =
+    d.hidden ? "🎉 Ünnepeltjeink megjelenítése" : "🎉 Ünnepeltjeink elrejtése";
 });
 </script>
 </body>
